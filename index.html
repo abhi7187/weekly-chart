@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Meal Plan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #e3f2fd 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #2e7d32;
+            font-size: 2.5em;
+        }
+
+        .download-btn {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+
+        .download-btn:hover {
+            background: #1b5e20;
+        }
+
+        .days-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .day-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .day-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .day-btn.active {
+            background: #2e7d32;
+            color: white;
+        }
+
+        .meals-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .meal-card {
+            border-left: 4px solid #2e7d32;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .meal-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .meal-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .morning { background: #fff9c4; }
+        .breakfast { background: #ffe0b2; }
+        .mid-snack { background: #c8e6c9; }
+        .lunch { background: #bbdefb; }
+        .evening { background: #e1bee7; }
+        .dinner { background: #c5cae9; }
+
+        .benefits-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        .benefits-section h2 {
+            color: #2e7d32;
+            margin-bottom: 25px;
+            font-size: 2em;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .benefit-card {
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .benefit-card h3 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .benefit-card p {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .overall-benefits {
+            background: #e8f5e9;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        .overall-benefits h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .overall-benefits ul {
+            list-style-position: inside;
+            color: #555;
+            line-height: 2;
+        }
+
+        .overall-benefits li {
+            margin-bottom: 8px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .download-btn {
+                display: none;
+            }
+            .days-container {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .days-container {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>Weekly Meal Plan</h1>
+                <button class="download-btn" onclick="downloadPDF()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Download PDF
+                </button>
+            </div>
+            <div class="days-container" id="daysContainer"></div>
+        </div>
+
+        <div class="meals-section" id="mealsSection"></div>
+
+        <div class="benefits-section">
+            <h2>Nutritional Benefits</h2>
+            <div class="benefits-grid" id="benefitsGrid"></div>
+            <div class="overall-benefits">
+                <h3>Overall Benefits of This Plan:</h3>
+                <ul>
+                    <li>Balanced protein intake throughout the day for muscle maintenance</li>
+                    <li>High fiber content from vegetables aids digestion</li>
+                    <li>Adequate hydration from cucumber and lemon water</li>
+                    <li>Vitamins A, C, and minerals support immunity and overall health</li>
+                    <li>Sustained energy from complex carbs and healthy fats</li>
+                    <li>Iron from spinach and eggs prevents anemia</li>
+                    <li>Calcium from milk strengthens bones</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+        
+        var mealPlan = {
+            Monday: {
+                morning: '1 banana + 4-5 soaked kismis + lemon water (warm)',
+                breakfast: '2 boiled eggs + 1 glass milk + carrot salad (grated)',
+                midSnack: '1 full cucumber + lemon juice',
+                lunch: '2 bread slices + sattu drink (4 tbsp sattu + water + lemon + salt) + spinach curry',
+                evening: '1 banana + 5-6 kaju',
+                dinner: '1 egg omelette with spinach + 1 glass milk'
+            },
+            Tuesday: {
+                morning: '1 banana + 4-5 soaked kismis + lemon water (warm)',
+                breakfast: '2 boiled eggs + 1 glass milk + cucumber slices',
+                midSnack: 'Carrot sticks (1 medium carrot) + lemon sprinkle',
+                lunch: '2 bread slices + sattu drink + carrot-spinach salad',
+                evening: '1 banana + 5-6 kaju',
+                dinner: 'Bread omelette (1 egg) + 1 glass milk'
+            },
+            Wednesday: {
+                morning: '1 banana + 4-5 soaked kismis + lemon water (warm)',
+                breakfast: '2 boiled eggs + 1 glass milk + spinach side (boiled)',
+                midSnack: '1 full cucumber + carrot sticks',
+                lunch: '2 bread slices + sattu drink + lemon rice (optional)',
+                evening: '1 banana + 5-6 kaju',
+                dinner: '1 egg omelette + 1 glass milk + cucumber salad'
+            },
+            Thursday: {
+                morning: '1 banana + 4-5 soaked kismis + lemon water (warm)',
+                breakfast: '2 boiled eggs + 1 glass milk + carrot-cucumber mix',
+                midSnack: 'Spinach leaves (raw) + lemon dressing',
+                lunch: '2 bread slices + sattu drink + carrot curry',
+                evening: '1 banana + 5-6 kaju',
+                dinner: 'Bread omelette with carrot (grated) + 1 glass milk'
+            },
+            Friday: {
+                morning: '1 banana + 4-5 soaked kismis + lemon water (warm)',
+                breakfast: '2 boiled eggs + 1 glass milk + spinach salad',
+                midSnack: '1 full cucumber + lemon water',
+                lunch: '2 bread slices + sattu drink + spinach paratha (1 small)',
+                evening: '1 banana + 5-6 kaju',
+                dinner: '1 egg omelette + 1 glass milk + carrot salad'
+            },
+            Saturday: {
+                morning: '1 banana + 4-5 soaked kismis + lemon water (warm)',
+                breakfast: '2 boiled eggs + 1 glass milk + cucumber-carrot salad',
+                midSnack: 'Carrot juice (1 glass) with lemon',
+                lunch: '2 bread slices + sattu drink + spinach stir-fry',
+                evening: '1 banana + 5-6 kaju',
+                dinner: 'Bread omelette + 1 glass milk + spinach side'
+            },
+            Sunday: {
+                morning: '1 banana + 4-5 soaked kismis + lemon water (warm)',
+                breakfast: '2 boiled eggs + 1 glass milk + mixed salad (carrot, cucumber, spinach)',
+                midSnack: '1 full cucumber + carrot sticks',
+                lunch: '2 bread slices + sattu drink + lemon-spinach soup',
+                evening: '1 banana + 5-6 kaju',
+                dinner: '1 egg omelette with vegetables + 1 glass milk'
+            }
+        };
+
+        var benefits = {
+            Lemon: 'Rich in Vitamin C, boosts immunity, aids digestion, detoxifies body, promotes hydration',
+            Carrot: 'High in beta-carotene (Vitamin A), improves eye health, boosts immunity, good for skin',
+            Spinach: 'Iron-rich, strengthens bones, improves blood health, provides antioxidants, supports muscle function',
+            Banana: 'Instant energy, rich in potassium, improves heart health, aids digestion',
+            Kismis: 'Natural sweetness, improves digestion, provides iron, boosts energy',
+            Eggs: 'High-quality protein, builds muscle, provides essential amino acids, keeps you full longer',
+            Milk: 'Calcium for bones, protein for muscles, promotes good sleep, provides vitamins D & B12',
+            Cucumber: 'Hydration (96% water), cooling effect, fiber for digestion, low in calories',
+            Sattu: 'Plant-based protein, cooling properties, rich in minerals, aids digestion, sustains energy',
+            Kaju: 'Healthy fats, magnesium for energy, supports brain health, provides copper'
+        };
+
+        var selectedDay = 'Monday';
+
+        function initializeDays() {
+            var container = document.getElementById('daysContainer');
+            for (var i = 0; i < days.length; i++) {
+                var day = days[i];
+                var btn = document.createElement('button');
+                btn.className = 'day-btn';
+                btn.textContent = day;
+                btn.setAttribute('data-day', day);
+                btn.onclick = function() {
+                    selectDay(this.getAttribute('data-day'));
+                };
+                if (day === selectedDay) {
+                    btn.classList.add('active');
+                }
+                container.appendChild(btn);
+            }
+        }
+
+        function selectDay(day) {
+            selectedDay = day;
+            var buttons = document.querySelectorAll('.day-btn');
+            for (var i = 0; i < buttons.length; i++) {
+                if (buttons[i].textContent === day) {
+                    buttons[i].classList.add('active');
+                } else {
+                    buttons[i].classList.remove('active');
+                }
+            }
+            displayMeals();
+        }
+
+        function displayMeals() {
+            var meals = mealPlan[selectedDay];
+            var section = document.getElementById('mealsSection');
+            section.innerHTML = 
+                '<div class="meal-card morning">' +
+                    '<h3>Morning (Empty Stomach)</h3>' +
+                    '<p>' + meals.morning + '</p>' +
+                '</div>' +
+                '<div class="meal-card breakfast">' +
+                    '<h3>Breakfast</h3>' +
+                    '<p>' + meals.breakfast + '</p>' +
+                '</div>' +
+                '<div class="meal-card mid-snack">' +
+                    '<h3>Mid-Morning Snack</h3>' +
+                    '<p>' + meals.midSnack + '</p>' +
+                '</div>' +
+                '<div class="meal-card lunch">' +
+                    '<h3>Lunch</h3>' +
+                    '<p>' + meals.lunch + '</p>' +
+                '</div>' +
+                '<div class="meal-card evening">' +
+                    '<h3>Evening Snack</h3>' +
+                    '<p>' + meals.evening + '</p>' +
+                '</div>' +
+                '<div class="meal-card dinner">' +
+                    '<h3>Dinner</h3>' +
+                    '<p>' + meals.dinner + '</p>' +
+                '</div>';
+        }
+
+        function displayBenefits() {
+            var grid = document.getElementById('benefitsGrid');
+            var benefitKeys = Object.keys(benefits);
+            for (var i = 0; i < benefitKeys.length; i++) {
+                var food = benefitKeys[i];
+                var benefit = benefits[food];
+                var card = document.createElement('div');
+                card.className = 'benefit-card';
+                card.innerHTML = '<h3>' + food + '</h3><p>' + benefit + '</p>';
+                grid.appendChild(card);
+            }
+        }
+
+        function downloadPDF() {
+            window.print();
+        }
+
+        initializeDays();
+        displayMeals();
+        displayBenefits();
+    </script>
+</body>
+</html>
